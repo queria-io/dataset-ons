@@ -1,0 +1,32 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 系列の値
+description: |-
+  系列ごとの値です。1 行が 1 データセットの 1 系列の 1 時期です。
+
+  - 同じ系列に年・四半期・月の値があることがあります。frequency で 1 つに絞ってから使ってください
+  - 同じ系列が複数のデータセットに入っていることがあり、公表日の違いで値が違う場合があります。dataset_id も 1 つに絞ってください
+  - 単位は series の unit_prefix と unit、または題名を見てください
+  - 値は後から改定されます。この表は最新の公表の値だけを持ちます
+primary_key: [dataset_id, series_id, frequency, period_start]
+sources: [ons]
+columns:
+  - name: dataset_id
+    title: データセット ID
+    description: datasets の dataset_id と同じ
+    dimension: categorical
+  - name: series_id
+    title: 系列 ID
+    description: series の series_id と同じ
+    dimension: categorical
+  - name: frequency
+    title: 周期
+    description: annual は年、quarterly は四半期、monthly は月
+    dimension: categorical
+  - name: period_start
+    title: 時期の初日
+    description: 2026 年第 3 四半期なら 2026-07-01。失業率など労働力調査の 3 か月平均は、3 か月の中央の月
+  - name: value
+    title: 値
+  - name: source_url
+    title: 出典 URL
+    description: ONS のデータセットのページ
