@@ -3,8 +3,8 @@
 CSV は 1 列が 1 系列、最初の 7 行が系列の説明、その後の 1 行が 1 時期。年・四半期・月の
 時期が 1 つのファイルに順に並ぶ。
 
-配布元は取得の回数に上限を設けている（10 秒に 15 回など。
-https://developer.ons.gov.uk/bots/ ）。1 本ずつ間を空けて取り、断られたら 1 分以上待つ。
+配布元は取得の回数に上限を設け、混み具合で変えている（https://developer.ons.gov.uk/bots/ ）。
+GitHub Actions からは 1 分に 6 回ほどで断られるので、1 本ずつ 10 秒空けて取り、断られたら 1 分以上待つ。
 """
 
 import csv
@@ -21,7 +21,7 @@ logger = logging.getLogger("pipelines")
 
 HEADERS = {"User-Agent": "dataset-ons"}
 SITE = "https://www.ons.gov.uk"
-INTERVAL = 1.0
+INTERVAL = 10.0
 BACKOFF = 60.0
 HEADER_ROWS = ["Title", "CDID", "PreUnit", "Unit", "Release Date", "Next release", "Important Notes"]
 
