@@ -8,7 +8,7 @@ uv sync
 scripts/build.sh   # fdl checkout → python main.py → fdl commit
 ```
 
-ons.gov.uk から、データセットごとの CSV を取得します（32 個で 15 秒ほど）。毎週月曜に取り直します。
+ons.gov.uk から、データセットごとの CSV を取得します（32 個で 1〜2 分）。配布元の[回数の上限](https://developer.ons.gov.uk/bots/)があるので、1 本ずつ間を空けて取ります。毎週月曜に取り直します。
 
 ## データセットを足す
 

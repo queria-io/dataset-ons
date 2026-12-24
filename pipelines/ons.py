@@ -2,6 +2,9 @@
 
 CSV は 1 列が 1 系列、最初の 7 行が系列の説明、その後の 1 行が 1 時期。年・四半期・月の
 時期が 1 つのファイルに順に並ぶ。
+
+配布元は取得の回数に上限を設けている（10 秒に 15 回など。
+https://developer.ons.gov.uk/bots/ ）。1 本ずつ間を空けて取り、断られたら 1 分以上待つ。
 """
 
 import csv
@@ -9,7 +12,7 @@ import gzip
 import io
 import json
 import logging
-from concurrent.futures import ThreadPoolExecutor
+import time
 from pathlib import Path
 
 from shared.fetch import fetch
@@ -18,7 +21,8 @@ logger = logging.getLogger("pipelines")
 
 HEADERS = {"User-Agent": "dataset-ons"}
 SITE = "https://www.ons.gov.uk"
-WORKERS = 4
+INTERVAL = 1.0
+BACKOFF = 60.0
 HEADER_ROWS = ["Title", "CDID", "PreUnit", "Unit", "Release Date", "Next release", "Important Notes"]
 
 # データセットの ID と、ons.gov.uk のページ。更新が終わったものは入れない
@@ -65,10 +69,15 @@ DATASETS = {
 }
 
 
+def get(url: str) -> bytes:
+    time.sleep(INTERVAL)
+    return fetch(url, headers=HEADERS, timeout=180, backoff=BACKOFF)
+
+
 def fetch_dataset(dataset_id: str, path: str) -> tuple[dict, list[list[str]]]:
     """データセットの題名・概要と、CSV の行を返す。"""
-    page = json.loads(fetch(f"{SITE}{path}/data", headers=HEADERS))["description"]
-    body = fetch(f"{SITE}/file?uri={path}/current/{dataset_id}.csv", headers=HEADERS, timeout=180)
+    page = json.loads(get(f"{SITE}{path}/data"))["description"]
+    body = get(f"{SITE}/file?uri={path}/current/{dataset_id}.csv")
     rows = list(csv.reader(io.StringIO(body.decode("utf-8-sig"))))
     if [r[0] for r in rows[:7]] != HEADER_ROWS:
         raise RuntimeError(f"{dataset_id}: CSV の形が変わった: {[r[0] for r in rows[:7]]}")
@@ -82,14 +91,13 @@ def fetch_all(out: Path) -> None:
         (out / "datasets.csv").open("w", newline="") as f_datasets,
         (out / "series.csv").open("w", newline="") as f_series,
         gzip.open(out / "observations.csv.gz", "wt", newline="", compresslevel=1) as f_values,
-        ThreadPoolExecutor(WORKERS) as pool,
     ):
         datasets = csv.DictWriter(f_datasets, ["dataset_id", "title", "summary", "url"])
         series, values = csv.writer(f_series), csv.writer(f_values)
         datasets.writeheader()
         series.writerow(["dataset_id", *HEADER_ROWS])
         values.writerow(["dataset_id", "cdid", "period", "value"])
-        for about, rows in pool.map(lambda item: fetch_dataset(*item), DATASETS.items()):
+        for about, rows in (fetch_dataset(*item) for item in DATASETS.items()):
             dataset_id, cdids = about["dataset_id"], rows[1][1:]
             datasets.writerow(about)
             series.writerows([dataset_id, *column] for column in zip(*(r[1:] for r in rows[:7]), strict=True))
