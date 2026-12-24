@@ -1,0 +1,17 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: データセットの一覧
+description: |-
+  収録している ONS の時系列データセットです。1 行が 1 データセットです。題名と概要は ONS の英語の表記です。
+primary_key: [dataset_id]
+sources: [ons]
+columns:
+  - name: dataset_id
+    title: データセット ID
+    description: ONS のデータセットの ID を小文字にしたもの。例は mm23（消費者物価）、lms（労働市場）、qna（四半期の国民経済計算）
+  - name: title
+    title: 題名（英語）
+  - name: summary
+    title: 概要（英語）
+  - name: source_url
+    title: 出典 URL
+    description: ONS のデータセットのページ

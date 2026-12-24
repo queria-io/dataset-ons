@@ -1,0 +1,34 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 系列の一覧
+description: |-
+  データセットに入っている系列です。1 行が 1 データセットの 1 系列です。同じ系列が複数のデータセットに入っていることがあります。
+primary_key: [dataset_id, series_id]
+sources: [ons]
+columns:
+  - name: dataset_id
+    title: データセット ID
+    description: datasets の dataset_id と同じ
+    dimension: categorical
+  - name: series_id
+    title: 系列 ID
+    description: ONS の 4〜6 文字の系列コード（CDID）。例は D7G7（消費者物価の前年同月比）、MGSX（失業率）、ABMI（実質 GDP）
+  - name: title
+    title: 題名（英語）
+    description: 季節調整の有無や基準年も書かれている。SA は季節調整済み、NSA は季節調整なし、CVM は連鎖実質、CP は名目
+  - name: unit_prefix
+    title: 単位の前に付く記号
+    description: £ など
+    dimension: categorical
+  - name: unit
+    title: 単位（英語）
+    description: m は百万、bn は十億。ONS が入れていない系列は空で、題名に単位が書かれていることがある
+    dimension: categorical
+  - name: released_on
+    title: 公表日
+  - name: next_release
+    title: 次の公表予定（英語）
+  - name: notes
+    title: 注記（英語）
+  - name: source_url
+    title: 出典 URL
+    description: ONS のデータセットのページ
