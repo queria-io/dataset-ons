@@ -25,6 +25,7 @@ topics:
   - 国際収支
   - 財政
 language: ja
+spatial_coverage: [GB]
 
 licenses:
   - id: ogl-uk-3.0
