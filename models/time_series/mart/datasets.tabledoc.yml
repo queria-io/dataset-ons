@@ -1,17 +1,34 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: データセットの一覧
-description: |-
-  収録している ONS の時系列データセットです。1 行が 1 データセットです。題名と概要は ONS の英語の表記です。
+title:
+  ja: データセットの一覧
+  en: List of datasets
+description:
+  ja: |-
+    収録している ONS の時系列データセットです。1 行が 1 データセットです。題名と概要は ONS の英語の表記です。
+  en: |-
+    The ONS time series datasets that are included. One row is one dataset. Titles and summaries are in the English wording of ONS.
 primary_key: [dataset_id]
 sources: [ons]
 columns:
   - name: dataset_id
-    title: データセット ID
-    description: ONS のデータセットの ID を小文字にしたもの。例は mm23（消費者物価）、lms（労働市場）、qna（四半期の国民経済計算）
+    title:
+      ja: データセット ID
+      en: Dataset ID
+    description:
+      ja: ONS のデータセットの ID を小文字にしたもの。例は mm23（消費者物価）、lms（労働市場）、qna（四半期の国民経済計算）
+      en: 'The ONS dataset ID in lowercase. Examples: mm23 (Consumer price inflation), lms (Labour market statistics), qna (Quarterly national accounts)'
   - name: title
-    title: 題名（英語）
+    title:
+      ja: 題名（英語）
+      en: Title (English)
   - name: summary
-    title: 概要（英語）
+    title:
+      ja: 概要（英語）
+      en: Summary (English)
   - name: source_url
-    title: 出典 URL
-    description: ONS のデータセットのページ
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: ONS のデータセットのページ
+      en: ONS dataset page
