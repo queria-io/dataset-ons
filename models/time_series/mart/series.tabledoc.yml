@@ -1,34 +1,69 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 系列の一覧
-description: |-
-  データセットに入っている系列です。1 行が 1 データセットの 1 系列です。同じ系列が複数のデータセットに入っていることがあります。
+title:
+  ja: 系列の一覧
+  en: List of series
+description:
+  ja: |-
+    データセットに入っている系列です。1 行が 1 データセットの 1 系列です。同じ系列が複数のデータセットに入っていることがあります。
+  en: |-
+    The series in the datasets. One row is one series in one dataset. The same series can be in more than one dataset.
 primary_key: [dataset_id, series_id]
 sources: [ons]
 columns:
   - name: dataset_id
-    title: データセット ID
-    description: datasets の dataset_id と同じ
+    title:
+      ja: データセット ID
+      en: Dataset ID
+    description:
+      ja: datasets の dataset_id と同じ
+      en: Same as dataset_id in datasets
     dimension: categorical
   - name: series_id
-    title: 系列 ID
-    description: ONS の 4〜6 文字の系列コード（CDID）。例は D7G7（消費者物価の前年同月比）、MGSX（失業率）、ABMI（実質 GDP）
+    title:
+      ja: 系列 ID
+      en: Series ID
+    description:
+      ja: ONS の 4〜6 文字の系列コード（CDID）。例は D7G7（消費者物価の前年同月比）、MGSX（失業率）、ABMI（実質 GDP）
+      en: 'The ONS series code of 4 to 6 characters (CDID). Examples: D7G7 (CPI annual rate), MGSX (unemployment rate), ABMI (GDP, chained volume measures)'
   - name: title
-    title: 題名（英語）
-    description: 季節調整の有無や基準年も書かれている。SA は季節調整済み、NSA は季節調整なし、CVM は連鎖実質、CP は名目
+    title:
+      ja: 題名（英語）
+      en: Title (English)
+    description:
+      ja: 季節調整の有無や基準年も書かれている。SA は季節調整済み、NSA は季節調整なし、CVM は連鎖実質、CP は名目
+      en: Also states whether the series is seasonally adjusted, the reference year, and so on. SA is seasonally adjusted, NSA is not seasonally adjusted, CVM is chained volume measures, and CP is current prices
   - name: unit_prefix
-    title: 単位の前に付く記号
-    description: £ など
+    title:
+      ja: 単位の前に付く記号
+      en: Unit prefix symbol
+    description:
+      ja: £ など
+      en: For example, £
     dimension: categorical
   - name: unit
-    title: 単位（英語）
-    description: m は百万、bn は十億。ONS が入れていない系列は空で、題名に単位が書かれていることがある
+    title:
+      ja: 単位（英語）
+      en: Unit (English)
+    description:
+      ja: m は百万、bn は十億。ONS が入れていない系列は空で、題名に単位が書かれていることがある
+      en: m is million and bn is billion. Empty for series where ONS does not give a unit. The title may state the unit
     dimension: categorical
   - name: released_on
-    title: 公表日
+    title:
+      ja: 公表日
+      en: Release date
   - name: next_release
-    title: 次の公表予定（英語）
+    title:
+      ja: 次の公表予定（英語）
+      en: Next release (English)
   - name: notes
-    title: 注記（英語）
+    title:
+      ja: 注記（英語）
+      en: Notes (English)
   - name: source_url
-    title: 出典 URL
-    description: ONS のデータセットのページ
+    title:
+      ja: 出典 URL
+      en: Source URL
+    description:
+      ja: ONS のデータセットのページ
+      en: ONS dataset page
