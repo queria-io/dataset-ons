@@ -49,8 +49,8 @@ columns:
       ja: 時期の初日
       en: Period start date
     description:
-      ja: 2026 年第 3 四半期なら 2026-07-01。失業率など労働力調査の 3 か月平均は、3 か月の中央の月
-      en: For the third quarter of 2026, this is 2026-07-01. For three-month averages from the Labour Force Survey, such as the unemployment rate, this is the middle month of the three months
+      ja: 2026 年第 3 四半期なら 2026-07-01。失業率など労働力調査の 3 か月平均は、3 か月の中央の月。週平均賃金の 3 か月平均（KAC3 など）は、3 か月の最後の月
+      en: For the third quarter of 2026, this is 2026-07-01. For three-month averages from the Labour Force Survey, such as the unemployment rate, this is the middle month of the three months. For three-month averages of average weekly earnings, such as KAC3, this is the last month
   - name: value
     title:
       ja: 値
