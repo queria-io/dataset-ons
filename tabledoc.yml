@@ -13,24 +13,43 @@ description:
 
     The source is ONS. Values are the numbers that ONS published, unchanged. Queria has reshaped the side-by-side series into a long table, added up small area population for larger areas, and simplified the boundaries. Contains OS data © Crown copyright and database right 2025.
 topics:
-  - 英国
-  - イギリス
-  - ONS
-  - 消費者物価指数
-  - GDP
-  - 失業率
-  - 賃金
-  - 小売売上
-  - 貿易
-  - 国際収支
-  - 財政
-  - 人口
-  - 小地域
-  - 境界
-  - LSOA
-  - 国勢調査
-  - 世帯
-  - 通勤
+  ja:
+    - 英国
+    - イギリス
+    - ONS
+    - 消費者物価指数
+    - GDP
+    - 失業率
+    - 賃金
+    - 小売売上
+    - 貿易
+    - 国際収支
+    - 財政
+    - 人口
+    - 小地域
+    - 境界
+    - LSOA
+    - 国勢調査
+    - 世帯
+    - 通勤
+  en:
+    - United Kingdom
+    - ONS
+    - consumer price index
+    - GDP
+    - unemployment rate
+    - wages
+    - retail sales
+    - trade
+    - balance of payments
+    - public finance
+    - population
+    - small areas
+    - boundaries
+    - LSOA
+    - census
+    - households
+    - commuting to work
 language: ja
 spatial_coverage: [GB]
 
