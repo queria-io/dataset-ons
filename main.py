@@ -1,7 +1,8 @@
 """英国国家統計局（ONS）のデータパイプライン。
 
 1. ons: 時系列の CSV を取得し、縦長の表にして data/ に書く
-2. dbt: dbt ビルド
+2. small_areas: 小地域ごとの人口と区割りを取得して data/small_areas/ に書く
+3. dbt: dbt ビルド
 """
 
 import logging
@@ -9,7 +10,7 @@ from pathlib import Path
 
 from dbt.cli.main import dbtRunner
 
-from pipelines import ons
+from pipelines import ons, small_areas
 
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 
@@ -23,6 +24,7 @@ def dbt_build():
 
 def fetch():
     ons.fetch_all(Path("data"))
+    small_areas.fetch_all(Path("data/small_areas"))
 
 
 def main():
