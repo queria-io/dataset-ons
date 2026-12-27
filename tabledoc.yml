@@ -49,7 +49,7 @@ topics:
     - LSOA
     - census
     - households
-    - commuting
+    - commuting to work
 language: ja
 spatial_coverage: [GB]
 
