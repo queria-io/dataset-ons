@@ -7,3 +7,5 @@ ons:
       path: target/ons.duckdb
       schema: main
       threads: 1
+      extensions:
+        - spatial
