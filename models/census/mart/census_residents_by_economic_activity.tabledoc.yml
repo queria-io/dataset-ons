@@ -1,0 +1,134 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 就業状態ごとの人口
+  en: Residents by economic activity
+description:
+  ja: |-
+    16 歳以上の人を、働いているか、仕事を探しているかなどで分けた数です。2021 年 3 月 21 日の国勢調査で、1 行が 1 地域です。
+
+    - area_level を 1 つに絞ってから集計してください
+    - 個人を守るため、配布元が値を少し変えています。小地域を足した値や、ほかの表の総数とは少し違います
+  en: |-
+    Residents age 16 or older by economic activity, such as employed or retired. From the census of March 21, 2021. One row is one area.
+
+    - Filter area_level to one value before aggregating
+    - The publisher made small changes to protect individuals, so sums of small areas and totals in other tables differ slightly
+primary_key: [area_code]
+sources: [census]
+columns:
+  - name: area_level
+    title:
+      ja: "地域の種類"
+      en: "Kind of area"
+    description:
+      ja: "lsoa（約 1,700 人）、msoa（約 8,500 人）、自治体、イングランドの地方、国、全体の 6 種類"
+      en: "One of lsoa (about 1,700 people), msoa (about 8,500 people), local_authority, region (England only), country and england_and_wales"
+    dimension: categorical
+  - name: area_code
+    title:
+      ja: "地域コード"
+      en: "Area code"
+    description:
+      ja: "geography.areas の area_code と同じ値。9 桁の GSS コード。例は E09000001（シティ・オブ・ロンドン）"
+      en: "Same as area_code in geography.areas. 9-character GSS code. An example is E09000001 (City of London)"
+  - name: area_name
+    title:
+      ja: "地域名"
+      en: "Area name"
+  - name: total_residents
+    title:
+      ja: "16 歳以上の人口"
+      en: "Residents, age 16 or older"
+  - name: economically_active_residents
+    title:
+      ja: "労働力人口"
+      en: "Economically active"
+    description:
+      ja: "働いている人と仕事を探している人。フルタイムの学生を含まない"
+      en: "People in work or looking for work, excluding full-time students"
+  - name: employed_residents
+    title:
+      ja: "働いている人"
+      en: "In employment"
+    description:
+      ja: "フルタイムの学生を含まない"
+      en: "Excludes full-time students"
+  - name: part_time_employees
+    title:
+      ja: "短時間の雇用者"
+      en: "Part-time employees"
+    description:
+      ja: "フルタイムの学生を含まない"
+      en: "Excludes full-time students"
+  - name: full_time_employees
+    title:
+      ja: "フルタイムの雇用者"
+      en: "Full-time employees"
+    description:
+      ja: "フルタイムの学生を含まない"
+      en: "Excludes full-time students"
+  - name: self_employed_residents_with_employees
+    title:
+      ja: "人を雇う自営業者"
+      en: "Self-employed with employees"
+    description:
+      ja: "フルタイムの学生を含まない"
+      en: "Excludes full-time students"
+  - name: self_employed_residents_without_employees
+    title:
+      ja: "人を雇わない自営業者"
+      en: "Self-employed without employees"
+    description:
+      ja: "フルタイムの学生を含まない"
+      en: "Excludes full-time students"
+  - name: unemployed_residents
+    title:
+      ja: "失業者"
+      en: "Unemployed"
+    description:
+      ja: "フルタイムの学生を含まない"
+      en: "Excludes full-time students"
+  - name: economically_active_students
+    title:
+      ja: "労働力人口に入る学生"
+      en: "Economically active students"
+    description:
+      ja: "働いているか、仕事を探しているフルタイムの学生"
+      en: "Full-time students in work or looking for work"
+  - name: economically_inactive_residents
+    title:
+      ja: "非労働力人口"
+      en: "Economically inactive"
+  - name: retired_residents
+    title:
+      ja: "引退した人"
+      en: "Retired"
+  - name: inactive_students
+    title:
+      ja: "働いていない学生"
+      en: "Inactive students"
+    description:
+      ja: "仕事を探してもいない学生"
+      en: "Students not in work and not looking for work"
+  - name: residents_looking_after_home
+    title:
+      ja: "家事や育児をする人"
+      en: "Looking after home or family"
+  - name: long_term_sick_or_disabled_residents
+    title:
+      ja: "長期の病気や障害のある人"
+      en: "Long-term sick or disabled"
+    description:
+      ja: "そのために働いていない人"
+      en: "Not in work for this reason"
+  - name: other_inactive_residents
+    title:
+      ja: "そのほかの非労働力人口"
+      en: "Other economically inactive"
+  - name: source_url
+    title:
+      ja: "出典 URL"
+      en: "Source URL"
+    description:
+      ja: "Nomis（ONS の労働・国勢調査の統計サイト）にある表のページ"
+      en: "The table page on Nomis, the ONS site for labour market and census statistics"
