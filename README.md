@@ -44,3 +44,7 @@ WHERE title ILIKE '%unemployment rate%';
 | `KAC3` | `lms` | 週平均賃金の前年同月比（3 か月平均） |
 | `ABMI` | `qna` | 実質 GDP（百万ポンド） |
 | `IHYQ` | `qna` | 実質 GDP の前期比 |
+
+## ライセンス
+
+このリポジトリのコードのライセンスは [MIT](LICENSE.md) です。データには適用されません。データの利用条件は、出典の説明を確認してください。
