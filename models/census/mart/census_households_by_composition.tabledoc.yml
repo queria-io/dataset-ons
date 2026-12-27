@@ -1,0 +1,107 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 家族構成ごとの世帯数
+  en: Households by composition
+description:
+  ja: |-
+    世帯を、1 人暮らし・夫婦・ひとり親などの家族構成に分けた数です。2021 年 3 月 21 日の国勢調査で、1 行が 1 地域です。
+
+    - area_level を 1 つに絞ってから集計してください
+    - 個人を守るため、配布元が値を少し変えています。小地域を足した値や、ほかの表の総数とは少し違います
+  en: |-
+    Households by composition, such as one person, couple or lone parent. From the census of March 21, 2021. One row is one area.
+
+    - Filter area_level to one value before aggregating
+    - The publisher made small changes to protect individuals, so sums of small areas and totals in other tables differ slightly
+primary_key: [area_code]
+sources: [census]
+columns:
+  - name: area_level
+    title:
+      ja: "地域の種類"
+      en: "Kind of area"
+    description:
+      ja: "lsoa（約 1,700 人）、msoa（約 8,500 人）、自治体、イングランドの地方、国、全体の 6 種類"
+      en: "One of lsoa (about 1,700 people), msoa (about 8,500 people), local_authority, region (England only), country and england_and_wales"
+    dimension: categorical
+  - name: area_code
+    title:
+      ja: "地域コード"
+      en: "Area code"
+    description:
+      ja: "geography.areas の area_code と同じ値。9 桁の GSS コード。例は E09000001（シティ・オブ・ロンドン）"
+      en: "Same as area_code in geography.areas. 9-character GSS code. An example is E09000001 (City of London)"
+  - name: area_name
+    title:
+      ja: "地域名"
+      en: "Area name"
+  - name: total_households
+    title:
+      ja: "世帯の総数"
+      en: "Households"
+  - name: one_person_households
+    title:
+      ja: "1 人暮らしの世帯"
+      en: "One-person households"
+  - name: one_person_households_age_66_or_older
+    title:
+      ja: "66 歳以上の 1 人暮らし"
+      en: "One-person households, age 66 or older"
+  - name: single_family_households
+    title:
+      ja: "1 つの家族だけの世帯"
+      en: "Single-family households"
+    description:
+      ja: "夫婦・同居のカップル・ひとり親などの家族が 1 つだけの世帯"
+      en: "Households with only one family, such as a couple or a lone parent"
+  - name: single_family_households_age_66_or_older
+    title:
+      ja: "全員 66 歳以上の家族"
+      en: "Single-family households, all age 66 or older"
+  - name: married_couple_households
+    title:
+      ja: "夫婦の世帯"
+      en: "Married couple households"
+    description:
+      ja: "シビルパートナーを含む。全員が 66 歳以上の世帯を含まない"
+      en: "Includes civil partners. Excludes households where everyone is 66 or older"
+  - name: married_couple_households_with_dependent_children
+    title:
+      ja: "扶養する子がいる夫婦"
+      en: "Married couples with dependent children"
+  - name: cohabiting_couple_households
+    title:
+      ja: "結婚していないカップル"
+      en: "Cohabiting couple households"
+    description:
+      ja: "全員が 66 歳以上の世帯を含まない"
+      en: "Excludes households where everyone is 66 or older"
+  - name: cohabiting_couple_households_with_dependent_children
+    title:
+      ja: "扶養する子がいるカップル"
+      en: "Cohabiting couples with dependent children"
+    description:
+      ja: "結婚していないカップル"
+      en: "Couples who are not married or in a civil partnership"
+  - name: lone_parent_households
+    title:
+      ja: "ひとり親の世帯"
+      en: "Lone parent households"
+  - name: lone_parent_households_with_dependent_children
+    title:
+      ja: "扶養する子がいるひとり親"
+      en: "Lone parents with dependent children"
+  - name: other_households
+    title:
+      ja: "そのほかの世帯"
+      en: "Other households"
+    description:
+      ja: "2 つ以上の家族や、家族でない人どうしが住む世帯"
+      en: "Households with two or more families, or unrelated people"
+  - name: source_url
+    title:
+      ja: "出典 URL"
+      en: "Source URL"
+    description:
+      ja: "Nomis（ONS の労働・国勢調査の統計サイト）にある表のページ"
+      en: "The table page on Nomis, the ONS site for labour market and census statistics"

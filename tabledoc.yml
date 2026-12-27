@@ -1,15 +1,15 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: ons
 title:
-  ja: 英国国家統計局（ONS）の経済統計と小地域の人口
-  en: Office for National Statistics (ONS) time series and small area population
+  ja: 英国国家統計局（ONS）の経済統計と小地域の人口・国勢調査
+  en: Office for National Statistics (ONS) time series, small area population and census
 description:
   ja: |-
-    英国国家統計局（ONS）が公表する、英国の経済・労働の時系列統計と、イングランドとウェールズの小地域ごとの人口です。時系列は消費者物価、GDP、失業率、賃金、貿易など 32 データセットの約 4 万系列です。人口は約 3 万 5 千の小地域と自治体の、男女・年齢別の値と境界です。
+    英国国家統計局（ONS）が公表する、英国の経済・労働の時系列統計と、イングランドとウェールズの小地域ごとの人口です。時系列は消費者物価、GDP、失業率、賃金、貿易など 32 データセットの約 4 万系列です。人口は約 3 万 5 千の小地域と自治体の男女・年齢別の値と境界、2021 年国勢調査の世帯・住宅・学歴・仕事・通勤です。
 
     出典は ONS です。値は ONS が公表した数値のままで、Queria が横に並んだ系列を縦長の表に直し、小地域の人口を上位の地域ごとに合計し、境界を簡略化しています。境界には Ordnance Survey のデータが入っています（Contains OS data © Crown copyright and database right 2025）。
   en: |-
-    Economic and labor market time series statistics published by the UK Office for National Statistics (ONS). It holds about 40,000 series from 32 datasets, including consumer prices, producer prices, GDP, the unemployment rate, earnings, retail sales, trade, and public sector finances, with annual, quarterly, and monthly values. It also has residents by sex and age, with boundaries, for about 35,000 small areas and local authorities in England and Wales.
+    Economic and labor market time series statistics published by the UK Office for National Statistics (ONS). It holds about 40,000 series from 32 datasets, including consumer prices, producer prices, GDP, the unemployment rate, earnings, retail sales, trade, and public sector finances, with annual, quarterly, and monthly values. It also has residents by sex and age, with boundaries, for about 35,000 small areas and local authorities in England and Wales, and 2021 Census tables on households, housing, education, work and travel to work.
 
     The source is ONS. Values are the numbers that ONS published, unchanged. Queria has reshaped the side-by-side series into a long table, added up small area population for larger areas, and simplified the boundaries. Contains OS data © Crown copyright and database right 2025.
 topics:
@@ -29,6 +29,9 @@ topics:
     - 小地域
     - 境界
     - LSOA
+    - 国勢調査
+    - 世帯
+    - 通勤
   en:
     - United Kingdom
     - ONS
@@ -44,6 +47,9 @@ topics:
     - small areas
     - boundaries
     - LSOA
+    - census
+    - households
+    - commuting
 language: ja
 spatial_coverage: [GB]
 
@@ -65,6 +71,9 @@ sources:
   - id: geography
     title: "Office for National Statistics: Open Geography Portal, LSOA (December 2021) boundaries, lookups and area measurements"
     url: https://geoportal.statistics.gov.uk/
+  - id: census
+    title: "Office for National Statistics: Census 2021 bulk data (Nomis)"
+    url: https://www.nomisweb.co.uk/sources/census_2021_bulk
 
 contributors:
   - id: ons
@@ -82,6 +91,10 @@ schemas:
     title:
       ja: 小地域と自治体の人口
       en: Population of small areas and local authorities
+  - name: census
+    title:
+      ja: 2021 年国勢調査
+      en: Census 2021
   - name: geography
     title:
       ja: 地域と境界

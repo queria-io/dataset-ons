@@ -1,0 +1,101 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 住宅の種類ごとの世帯数
+  en: Households by accommodation type
+description:
+  ja: |-
+    世帯を、一戸建て・長屋・集合住宅などの住宅の種類に分けた数です。2021 年 3 月 21 日の国勢調査で、1 行が 1 地域です。
+
+    - area_level を 1 つに絞ってから集計してください
+    - 個人を守るため、配布元が値を少し変えています。小地域を足した値や、ほかの表の総数とは少し違います
+  en: |-
+    Households by type of accommodation, such as detached house or flat. From the census of March 21, 2021. One row is one area.
+
+    - Filter area_level to one value before aggregating
+    - The publisher made small changes to protect individuals, so sums of small areas and totals in other tables differ slightly
+primary_key: [area_code]
+sources: [census]
+columns:
+  - name: area_level
+    title:
+      ja: "地域の種類"
+      en: "Kind of area"
+    description:
+      ja: "lsoa（約 1,700 人）、msoa（約 8,500 人）、自治体、イングランドの地方、国、全体の 6 種類"
+      en: "One of lsoa (about 1,700 people), msoa (about 8,500 people), local_authority, region (England only), country and england_and_wales"
+    dimension: categorical
+  - name: area_code
+    title:
+      ja: "地域コード"
+      en: "Area code"
+    description:
+      ja: "geography.areas の area_code と同じ値。9 桁の GSS コード。例は E09000001（シティ・オブ・ロンドン）"
+      en: "Same as area_code in geography.areas. 9-character GSS code. An example is E09000001 (City of London)"
+  - name: area_name
+    title:
+      ja: "地域名"
+      en: "Area name"
+  - name: total_households
+    title:
+      ja: "世帯の総数"
+      en: "Households"
+  - name: detached_households
+    title:
+      ja: "一戸建て"
+      en: "Detached houses"
+  - name: semi_detached_households
+    title:
+      ja: "二戸建て"
+      en: "Semi-detached houses"
+    description:
+      ja: "2 軒が壁を共有する住宅"
+      en: "Two houses that share a wall"
+  - name: terraced_households
+    title:
+      ja: "長屋建て"
+      en: "Terraced houses"
+    description:
+      ja: "3 軒以上が壁を共有して並ぶ住宅"
+      en: "Three or more houses in a row that share walls"
+  - name: purpose_built_flat_households
+    title:
+      ja: "集合住宅"
+      en: "Purpose-built flats"
+    description:
+      ja: "はじめから集合住宅として建てた建物"
+      en: "Buildings built as flats or tenements"
+  - name: converted_or_shared_house_households
+    title:
+      ja: "分割・共同の住宅"
+      en: "Converted or shared houses"
+    description:
+      ja: "一戸建てなどを分けた住宅や、共同で使う住宅"
+      en: "Houses divided into flats, or shared, including bedsits"
+  - name: other_converted_building_households
+    title:
+      ja: "ほかの建物を改装した住宅"
+      en: "Other converted buildings"
+    description:
+      ja: "元は学校・教会・倉庫などの建物"
+      en: "Former schools, churches, warehouses and similar buildings"
+  - name: commercial_building_households
+    title:
+      ja: "商業用の建物の中の住宅"
+      en: "Homes in commercial buildings"
+    description:
+      ja: "事務所・ホテル・店舗の上など"
+      en: "For example in an office building or hotel, or over a shop"
+  - name: mobile_home_households
+    title:
+      ja: "移動できる住宅"
+      en: "Mobile homes"
+    description:
+      ja: "トレーラーハウスなど"
+      en: "Caravans and other mobile or temporary structures"
+  - name: source_url
+    title:
+      ja: "出典 URL"
+      en: "Source URL"
+    description:
+      ja: "Nomis（ONS の労働・国勢調査の統計サイト）にある表のページ"
+      en: "The table page on Nomis, the ONS site for labour market and census statistics"
