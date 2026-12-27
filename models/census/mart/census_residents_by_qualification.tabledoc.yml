@@ -1,0 +1,91 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 学歴ごとの人口
+  en: Residents by qualification
+description:
+  ja: |-
+    16 歳以上の人を、最も高い学歴・資格で分けた数です。2021 年 3 月 21 日の国勢調査で、1 行が 1 地域です。
+
+    - area_level を 1 つに絞ってから集計してください
+    - 個人を守るため、配布元が値を少し変えています。小地域を足した値や、ほかの表の総数とは少し違います
+  en: |-
+    Residents age 16 or older by highest qualification. From the census of March 21, 2021. One row is one area.
+
+    - Filter area_level to one value before aggregating
+    - The publisher made small changes to protect individuals, so sums of small areas and totals in other tables differ slightly
+primary_key: [area_code]
+sources: [census]
+columns:
+  - name: area_level
+    title:
+      ja: "地域の種類"
+      en: "Kind of area"
+    description:
+      ja: "lsoa（約 1,700 人）、msoa（約 8,500 人）、自治体、イングランドの地方、国、全体の 6 種類"
+      en: "One of lsoa (about 1,700 people), msoa (about 8,500 people), local_authority, region (England only), country and england_and_wales"
+    dimension: categorical
+  - name: area_code
+    title:
+      ja: "地域コード"
+      en: "Area code"
+    description:
+      ja: "geography.areas の area_code と同じ値。9 桁の GSS コード。例は E09000001（シティ・オブ・ロンドン）"
+      en: "Same as area_code in geography.areas. 9-character GSS code. An example is E09000001 (City of London)"
+  - name: area_name
+    title:
+      ja: "地域名"
+      en: "Area name"
+  - name: total_residents
+    title:
+      ja: "16 歳以上の人口"
+      en: "Residents, age 16 or older"
+  - name: no_qualification_residents
+    title:
+      ja: "資格なし"
+      en: "No qualifications"
+  - name: level_1_residents
+    title:
+      ja: "レベル 1"
+      en: "Level 1"
+    description:
+      ja: "義務教育の修了試験（GCSE）に 1〜4 科目で合格した人など"
+      en: "For example one to four GCSE passes"
+  - name: level_2_residents
+    title:
+      ja: "レベル 2"
+      en: "Level 2"
+    description:
+      ja: "GCSE に 5 科目以上で合格した人など"
+      en: "For example five or more GCSE passes"
+  - name: apprenticeship_residents
+    title:
+      ja: "職業訓練の修了者"
+      en: "Apprenticeship"
+  - name: level_3_residents
+    title:
+      ja: "レベル 3"
+      en: "Level 3"
+    description:
+      ja: "大学入学の資格（A レベル）を 2 科目以上持つ人など"
+      en: "For example two or more A levels"
+  - name: level_4_or_higher_residents
+    title:
+      ja: "レベル 4 以上"
+      en: "Level 4 or higher"
+    description:
+      ja: "大学の学位や高等教育の資格、専門職の資格を持つ人"
+      en: "Degrees, other higher education and professional qualifications"
+  - name: other_qualification_residents
+    title:
+      ja: "そのほかの資格"
+      en: "Other qualifications"
+    description:
+      ja: "レベルの分からない資格など"
+      en: "Includes qualifications of unknown level"
+  - name: source_url
+    title:
+      ja: "出典 URL"
+      en: "Source URL"
+    description:
+      ja: "Nomis（ONS の労働・国勢調査の統計サイト）にある表のページ"
+      en: "The table page on Nomis, the ONS site for labour market and census statistics"

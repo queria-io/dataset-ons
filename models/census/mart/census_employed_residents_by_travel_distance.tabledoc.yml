@@ -1,0 +1,111 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 通勤距離ごとの就業者数
+  en: Employed residents by travel distance
+description:
+  ja: |-
+    16 歳以上の働いている人を、自宅から職場までの直線距離で分けた数です。2021 年 3 月 21 日の国勢調査で、1 行が 1 地域です。
+
+    - area_level を 1 つに絞ってから集計してください
+    - 調査の日は新型コロナによる外出制限の期間で、在宅で働く人がふだんより多く出ています
+    - 個人を守るため、配布元が値を少し変えています。小地域を足した値や、ほかの表の総数とは少し違います
+  en: |-
+    Employed residents age 16 or older by straight-line distance from home to work. From the census of March 21, 2021. One row is one area.
+
+    - Filter area_level to one value before aggregating
+    - The census took place during COVID-19 restrictions, so more people than usual worked from home
+    - The publisher made small changes to protect individuals, so sums of small areas and totals in other tables differ slightly
+primary_key: [area_code]
+sources: [census]
+columns:
+  - name: area_level
+    title:
+      ja: "地域の種類"
+      en: "Kind of area"
+    description:
+      ja: "lsoa（約 1,700 人）、msoa（約 8,500 人）、自治体、イングランドの地方、国、全体の 6 種類"
+      en: "One of lsoa (about 1,700 people), msoa (about 8,500 people), local_authority, region (England only), country and england_and_wales"
+    dimension: categorical
+  - name: area_code
+    title:
+      ja: "地域コード"
+      en: "Area code"
+    description:
+      ja: "geography.areas の area_code と同じ値。9 桁の GSS コード。例は E09000001（シティ・オブ・ロンドン）"
+      en: "Same as area_code in geography.areas. 9-character GSS code. An example is E09000001 (City of London)"
+  - name: area_name
+    title:
+      ja: "地域名"
+      en: "Area name"
+  - name: total_employed_residents
+    title:
+      ja: "就業者の総数"
+      en: "Employed residents"
+  - name: residents_under_2_km
+    title:
+      ja: "2 km 未満"
+      en: "Less than 2 km"
+  - name: residents_2_to_5_km
+    title:
+      ja: "2〜5 km"
+      en: "2 to 5 km"
+    description:
+      ja: "2 km 以上 5 km 未満"
+      en: "At least 2 km and less than 5 km"
+  - name: residents_5_to_10_km
+    title:
+      ja: "5〜10 km"
+      en: "5 to 10 km"
+    description:
+      ja: "5 km 以上 10 km 未満"
+      en: "At least 5 km and less than 10 km"
+  - name: residents_10_to_20_km
+    title:
+      ja: "10〜20 km"
+      en: "10 to 20 km"
+    description:
+      ja: "10 km 以上 20 km 未満"
+      en: "At least 10 km and less than 20 km"
+  - name: residents_20_to_30_km
+    title:
+      ja: "20〜30 km"
+      en: "20 to 30 km"
+    description:
+      ja: "20 km 以上 30 km 未満"
+      en: "At least 20 km and less than 30 km"
+  - name: residents_30_to_40_km
+    title:
+      ja: "30〜40 km"
+      en: "30 to 40 km"
+    description:
+      ja: "30 km 以上 40 km 未満"
+      en: "At least 30 km and less than 40 km"
+  - name: residents_40_to_60_km
+    title:
+      ja: "40〜60 km"
+      en: "40 to 60 km"
+    description:
+      ja: "40 km 以上 60 km 未満"
+      en: "At least 40 km and less than 60 km"
+  - name: residents_60_km_or_more
+    title:
+      ja: "60 km 以上"
+      en: "60 km or more"
+  - name: work_from_home_residents
+    title:
+      ja: "在宅で働く人"
+      en: "Work mainly from home"
+  - name: no_fixed_workplace_residents
+    title:
+      ja: "決まった職場が無い人"
+      en: "No fixed workplace"
+    description:
+      ja: "海上の設備や英国の外で働く人を含む"
+      en: "Includes offshore installations and work outside the UK"
+  - name: source_url
+    title:
+      ja: "出典 URL"
+      en: "Source URL"
+    description:
+      ja: "Nomis（ONS の労働・国勢調査の統計サイト）にある表のページ"
+      en: "The table page on Nomis, the ONS site for labour market and census statistics"

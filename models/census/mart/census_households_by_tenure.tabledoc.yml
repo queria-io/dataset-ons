@@ -1,0 +1,92 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 持ち家・借家ごとの世帯数
+  en: Households by tenure
+description:
+  ja: |-
+    世帯を、持ち家・公的な借家・民間の借家に分けた数です。2021 年 3 月 21 日の国勢調査で、1 行が 1 地域です。
+
+    - area_level を 1 つに絞ってから集計してください
+    - 自治体と住宅協会を取り違えた回答があります。公的な借家は 2 つを合わせて使ってください
+    - 個人を守るため、配布元が値を少し変えています。小地域を足した値や、ほかの表の総数とは少し違います
+  en: |-
+    Households by tenure: owned, social rented or private rented. From the census of March 21, 2021. One row is one area.
+
+    - Filter area_level to one value before aggregating
+    - Some people confused council and housing association landlords. Use the two social rented columns together
+    - The publisher made small changes to protect individuals, so sums of small areas and totals in other tables differ slightly
+primary_key: [area_code]
+sources: [census]
+columns:
+  - name: area_level
+    title:
+      ja: "地域の種類"
+      en: "Kind of area"
+    description:
+      ja: "lsoa（約 1,700 人）、msoa（約 8,500 人）、自治体、イングランドの地方、国、全体の 6 種類"
+      en: "One of lsoa (about 1,700 people), msoa (about 8,500 people), local_authority, region (England only), country and england_and_wales"
+    dimension: categorical
+  - name: area_code
+    title:
+      ja: "地域コード"
+      en: "Area code"
+    description:
+      ja: "geography.areas の area_code と同じ値。9 桁の GSS コード。例は E09000001（シティ・オブ・ロンドン）"
+      en: "Same as area_code in geography.areas. 9-character GSS code. An example is E09000001 (City of London)"
+  - name: area_name
+    title:
+      ja: "地域名"
+      en: "Area name"
+  - name: total_households
+    title:
+      ja: "世帯の総数"
+      en: "Households"
+  - name: owned_households
+    title:
+      ja: "持ち家"
+      en: "Owned"
+  - name: owned_outright_households
+    title:
+      ja: "ローンの無い持ち家"
+      en: "Owned outright"
+  - name: owned_with_mortgage_households
+    title:
+      ja: "ローンが残る持ち家"
+      en: "Owned with a mortgage"
+  - name: shared_ownership_households
+    title:
+      ja: "共有持ち分の住宅"
+      en: "Shared ownership"
+    description:
+      ja: "持ち分の一部を買い、残りに家賃を払う"
+      en: "Part owned and part rented"
+  - name: social_rented_households
+    title:
+      ja: "公的な借家"
+      en: "Social rented"
+  - name: council_rented_households
+    title:
+      ja: "自治体の借家"
+      en: "Rented from the council"
+  - name: other_social_rented_households
+    title:
+      ja: "住宅協会などの借家"
+      en: "Other social rented"
+    description:
+      ja: "住宅協会など、自治体のほかの公的な家主"
+      en: "Housing associations and other social landlords"
+  - name: private_rented_households
+    title:
+      ja: "民間の借家"
+      en: "Private rented"
+  - name: rent_free_households
+    title:
+      ja: "家賃無しの借家"
+      en: "Lives rent free"
+  - name: source_url
+    title:
+      ja: "出典 URL"
+      en: "Source URL"
+    description:
+      ja: "Nomis（ONS の労働・国勢調査の統計サイト）にある表のページ"
+      en: "The table page on Nomis, the ONS site for labour market and census statistics"
