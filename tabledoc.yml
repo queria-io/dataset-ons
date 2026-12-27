@@ -13,17 +13,29 @@ description:
 
     The source is ONS. Values are the numbers that ONS published, unchanged. Queria has reshaped the side-by-side series into a long table.
 topics:
-  - 英国
-  - イギリス
-  - ONS
-  - 消費者物価指数
-  - GDP
-  - 失業率
-  - 賃金
-  - 小売売上
-  - 貿易
-  - 国際収支
-  - 財政
+  ja:
+    - 英国
+    - イギリス
+    - ONS
+    - 消費者物価指数
+    - GDP
+    - 失業率
+    - 賃金
+    - 小売売上
+    - 貿易
+    - 国際収支
+    - 財政
+  en:
+    - United Kingdom
+    - ONS
+    - consumer price index
+    - GDP
+    - unemployment rate
+    - wages
+    - retail sales
+    - trade
+    - balance of payments
+    - public finance
 language: ja
 spatial_coverage: [GB]
 
