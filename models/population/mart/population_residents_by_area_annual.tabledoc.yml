@@ -1,0 +1,80 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 地域ごとの人口
+  en: Residents by area
+description:
+  ja: |-
+    イングランドとウェールズの、小地域・自治体・地方ごとの人口です。1 行が 1 地域の 1 年です。
+
+    - area_level と year を 1 つに絞ってから集計してください
+    - スコットランドと北アイルランドは入っていません
+    - 国勢調査をもとにした推計です。人数は丸めていませんが、1 人の単位まで正確な値ではありません
+  en: |-
+    Residents of small areas, local authorities and regions in England and Wales. One row is one area in one year.
+
+    - Filter area_level and year to one value before aggregating
+    - Scotland and Northern Ireland are not included
+    - Values are estimates based on the census. They are not rounded, but they are not accurate to the last person
+primary_key: [area_code, year]
+sources: [population]
+columns:
+  - name: area_level
+    title:
+      ja: "地域の種類"
+      en: "Kind of area"
+    description:
+      ja: "lsoa（約 1,700 人）、msoa（約 8,500 人）、自治体、イングランドの地方、国、全体の 6 種類"
+      en: "One of lsoa (about 1,700 people), msoa (about 8,500 people), local_authority, region (England only), country and england_and_wales"
+    dimension: categorical
+  - name: area_code
+    title:
+      ja: "地域コード"
+      en: "Area code"
+    description:
+      ja: "geography.areas の area_code と同じ値。9 桁の GSS コード。例は E09000001（シティ・オブ・ロンドン）"
+      en: "Same as area_code in geography.areas. 9-character GSS code. An example is E09000001 (City of London)"
+  - name: area_name
+    title:
+      ja: "地域名"
+      en: "Area name"
+  - name: year
+    title:
+      ja: "年"
+      en: "Year"
+    description:
+      ja: "6 月 30 日時点"
+      en: "As of June 30"
+  - name: total_residents
+    title:
+      ja: "人口"
+      en: "Residents"
+    description:
+      ja: "ふだん住んでいる人の数。12 か月以上住む予定の外国からの移住者を含む"
+      en: "Usual residents, including people from abroad who stay for 12 months or more"
+  - name: male_residents
+    title:
+      ja: "男性の人口"
+      en: "Male residents"
+  - name: female_residents
+    title:
+      ja: "女性の人口"
+      en: "Female residents"
+  - name: residents_age_0_to_14
+    title:
+      ja: "0〜14 歳の人口"
+      en: "Residents, age 0 to 14"
+  - name: residents_age_15_to_64
+    title:
+      ja: "15〜64 歳の人口"
+      en: "Residents, age 15 to 64"
+  - name: residents_age_65_or_older
+    title:
+      ja: "65 歳以上の人口"
+      en: "Residents, age 65 or older"
+  - name: source_url
+    title:
+      ja: "出典 URL"
+      en: "Source URL"
+    description:
+      ja: "ONS の公表ページ"
+      en: "The ONS release page"

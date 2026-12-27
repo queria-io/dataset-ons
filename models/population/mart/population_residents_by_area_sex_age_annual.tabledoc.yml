@@ -1,0 +1,79 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 地域・性別・年齢ごとの人口
+  en: Residents by area, sex and age
+description:
+  ja: |-
+    イングランドとウェールズの地域ごとの人口を、男女と 5 歳階級に分けた表です。1 行が 1 地域の 1 年の 1 つの階級です。
+
+    - area_level と year を 1 つに絞ってから集計してください
+    - スコットランドと北アイルランドは入っていません
+    - 国勢調査をもとにした推計です。人数は丸めていませんが、1 人の単位まで正確な値ではありません
+  en: |-
+    Residents of areas in England and Wales by sex and five-year age group. One row is one group in one area in one year.
+
+    - Filter area_level and year to one value before aggregating
+    - Scotland and Northern Ireland are not included
+    - Values are estimates based on the census. They are not rounded, but they are not accurate to the last person
+primary_key: [area_code, year, sex, age_from]
+sources: [population]
+columns:
+  - name: area_level
+    title:
+      ja: "地域の種類"
+      en: "Kind of area"
+    description:
+      ja: "lsoa（約 1,700 人）、msoa（約 8,500 人）、自治体、イングランドの地方、国、全体の 6 種類"
+      en: "One of lsoa (about 1,700 people), msoa (about 8,500 people), local_authority, region (England only), country and england_and_wales"
+    dimension: categorical
+  - name: area_code
+    title:
+      ja: "地域コード"
+      en: "Area code"
+    description:
+      ja: "geography.areas の area_code と同じ値。9 桁の GSS コード。例は E09000001（シティ・オブ・ロンドン）"
+      en: "Same as area_code in geography.areas. 9-character GSS code. An example is E09000001 (City of London)"
+  - name: area_name
+    title:
+      ja: "地域名"
+      en: "Area name"
+  - name: year
+    title:
+      ja: "年"
+      en: "Year"
+    description:
+      ja: "6 月 30 日時点"
+      en: "As of June 30"
+  - name: sex
+    title:
+      ja: "性別"
+      en: "Sex"
+    description:
+      ja: "male は男性、female は女性。男女の合計の行は無い"
+      en: "male or female. There is no row for the total"
+    dimension: categorical
+  - name: age_from
+    title:
+      ja: "年齢の下限"
+      en: "Lowest age"
+    description:
+      ja: "0 から 90 まで 5 歳おき"
+      en: "0 to 90 in steps of five years"
+  - name: age_to
+    title:
+      ja: "年齢の上限"
+      en: "Highest age"
+    description:
+      ja: "90 歳以上の階級は NULL"
+      en: "NULL for the group of age 90 or older"
+  - name: residents
+    title:
+      ja: "人口"
+      en: "Residents"
+  - name: source_url
+    title:
+      ja: "出典 URL"
+      en: "Source URL"
+    description:
+      ja: "ONS の公表ページ"
+      en: "The ONS release page"

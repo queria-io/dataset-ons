@@ -23,3 +23,15 @@ models:
         +materialized: ephemeral
       stg:
         +materialized: ephemeral
+    geography:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    population:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+      intermediate:
+        +materialized: ephemeral
