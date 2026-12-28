@@ -1,15 +1,16 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: census.residents_by_general_health
 title:
-  ja: 生まれた国ごとの人口
-  en: Residents by country of birth
+  ja: 健康状態ごとの人口
+  en: Residents by general health
 description:
   ja: |-
-    ふだん住んでいる人を、生まれた国の地域で分けた数です。2021 年 3 月 21 日の国勢調査で、1 行が 1 地域です。
+    ふだん住んでいる人を、本人が答えた健康状態で分けた数です。2021 年 3 月 21 日の国勢調査で、1 行が 1 地域です。
 
     - area_level を 1 つに絞ってから集計してください
     - 個人を守るため、配布元が値を少し変えています。小地域を足した値や、ほかの表の総数とは少し違います
   en: |-
-    Usual residents by region of birth. From the census of March 21, 2021. One row is one area.
+    Usual residents by self-reported general health. From the census of March 21, 2021. One row is one area.
 
     - Filter area_level to one value before aggregating
     - The publisher made small changes to protect individuals, so sums of small areas and totals in other tables differ slightly
@@ -39,47 +40,26 @@ columns:
     title:
       ja: "人口"
       en: "Residents"
-  - name: residents_born_in_uk
+  - name: very_good_health_residents
     title:
-      ja: "英国生まれ"
-      en: "Born in the UK"
-  - name: residents_born_in_eu
+      ja: "とても良い"
+      en: "Very good health"
+  - name: good_health_residents
     title:
-      ja: "EU 生まれ"
-      en: "Born in the EU"
-    description:
-      ja: "2021 年 3 月の時点の加盟国"
-      en: "EU members as of March 2021"
-  - name: residents_born_in_other_europe
+      ja: "良い"
+      en: "Good health"
+  - name: fair_health_residents
     title:
-      ja: "ほかの欧州の国生まれ"
-      en: "Born in the rest of Europe"
-  - name: residents_born_in_africa
+      ja: "ふつう"
+      en: "Fair health"
+  - name: bad_health_residents
     title:
-      ja: "アフリカ生まれ"
-      en: "Born in Africa"
-  - name: residents_born_in_middle_east_and_asia
+      ja: "悪い"
+      en: "Bad health"
+  - name: very_bad_health_residents
     title:
-      ja: "中東・アジア生まれ"
-      en: "Born in the Middle East or Asia"
-  - name: residents_born_in_americas
-    title:
-      ja: "南北アメリカ生まれ"
-      en: "Born in the Americas"
-    description:
-      ja: "カリブ海の国を含む"
-      en: "Includes the Caribbean"
-  - name: residents_born_in_oceania_and_other
-    title:
-      ja: "オセアニアなど生まれ"
-      en: "Born in Oceania or elsewhere"
-    description:
-      ja: "南極とそのほかを含む"
-      en: "Includes Antarctica and other"
-  - name: residents_born_in_british_overseas
-    title:
-      ja: "英国の海外領土生まれ"
-      en: "Born in British Overseas Territories"
+      ja: "とても悪い"
+      en: "Very bad health"
   - name: source_url
     title:
       ja: "出典 URL"

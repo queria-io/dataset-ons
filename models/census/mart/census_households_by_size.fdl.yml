@@ -1,15 +1,16 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: census.households_by_size
 title:
-  ja: 車の台数ごとの世帯数
-  en: Households by number of cars
+  ja: 人数ごとの世帯数
+  en: Households by size
 description:
   ja: |-
-    世帯を、使える車の台数で分けた数です。2021 年 3 月 21 日の国勢調査で、1 行が 1 地域です。
+    世帯を、住んでいる人の数で分けた数です。2021 年 3 月 21 日の国勢調査で、1 行が 1 地域です。
 
     - area_level を 1 つに絞ってから集計してください
     - 個人を守るため、配布元が値を少し変えています。小地域を足した値や、ほかの表の総数とは少し違います
   en: |-
-    Households by number of cars or vans available. From the census of March 21, 2021. One row is one area.
+    Households by number of people. From the census of March 21, 2021. One row is one area.
 
     - Filter area_level to one value before aggregating
     - The publisher made small changes to protect individuals, so sums of small areas and totals in other tables differ slightly
@@ -39,22 +40,38 @@ columns:
     title:
       ja: "世帯の総数"
       en: "Households"
-  - name: no_car_households
+  - name: one_person_households
     title:
-      ja: "車が無い世帯"
-      en: "Households with no car"
-  - name: one_car_households
+      ja: "1 人の世帯"
+      en: "One-person households"
+  - name: two_person_households
     title:
-      ja: "車が 1 台の世帯"
-      en: "Households with one car"
-  - name: two_car_households
+      ja: "2 人の世帯"
+      en: "Two-person households"
+  - name: three_person_households
     title:
-      ja: "車が 2 台の世帯"
-      en: "Households with two cars"
-  - name: three_or_more_car_households
+      ja: "3 人の世帯"
+      en: "Three-person households"
+  - name: four_person_households
     title:
-      ja: "車が 3 台以上の世帯"
-      en: "Households with three or more cars"
+      ja: "4 人の世帯"
+      en: "Four-person households"
+  - name: five_person_households
+    title:
+      ja: "5 人の世帯"
+      en: "Five-person households"
+  - name: six_person_households
+    title:
+      ja: "6 人の世帯"
+      en: "Six-person households"
+  - name: seven_person_households
+    title:
+      ja: "7 人の世帯"
+      en: "Seven-person households"
+  - name: eight_or_more_person_households
+    title:
+      ja: "8 人以上の世帯"
+      en: "Households of eight or more people"
   - name: source_url
     title:
       ja: "出典 URL"
