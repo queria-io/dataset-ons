@@ -1,15 +1,16 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: census.employed_residents_by_occupation
 title:
-  ja: 健康状態ごとの人口
-  en: Residents by general health
+  ja: 職業ごとの就業者数
+  en: Employed residents by occupation
 description:
   ja: |-
-    ふだん住んでいる人を、本人が答えた健康状態で分けた数です。2021 年 3 月 21 日の国勢調査で、1 行が 1 地域です。
+    16 歳以上の働いている人を、職業の大分類で分けた数です。2021 年 3 月 21 日の国勢調査で、1 行が 1 地域です。
 
     - area_level を 1 つに絞ってから集計してください
     - 個人を守るため、配布元が値を少し変えています。小地域を足した値や、ほかの表の総数とは少し違います
   en: |-
-    Usual residents by self-reported general health. From the census of March 21, 2021. One row is one area.
+    Employed residents age 16 or older by major occupation group. From the census of March 21, 2021. One row is one area.
 
     - Filter area_level to one value before aggregating
     - The publisher made small changes to protect individuals, so sums of small areas and totals in other tables differ slightly
@@ -35,30 +36,46 @@ columns:
     title:
       ja: "地域名"
       en: "Area name"
-  - name: total_residents
+  - name: total_employed_residents
     title:
-      ja: "人口"
-      en: "Residents"
-  - name: very_good_health_residents
+      ja: "就業者の総数"
+      en: "Employed residents"
+  - name: managers
     title:
-      ja: "とても良い"
-      en: "Very good health"
-  - name: good_health_residents
+      ja: "管理職"
+      en: "Managers, directors and senior officials"
+  - name: professional_workers
     title:
-      ja: "良い"
-      en: "Good health"
-  - name: fair_health_residents
+      ja: "専門職"
+      en: "Professional occupations"
+  - name: associate_professional_workers
     title:
-      ja: "ふつう"
-      en: "Fair health"
-  - name: bad_health_residents
+      ja: "準専門職・技術職"
+      en: "Associate professional and technical"
+  - name: administrative_workers
     title:
-      ja: "悪い"
-      en: "Bad health"
-  - name: very_bad_health_residents
+      ja: "事務職"
+      en: "Administrative and secretarial"
+  - name: skilled_trades_workers
     title:
-      ja: "とても悪い"
-      en: "Very bad health"
+      ja: "熟練の技能職"
+      en: "Skilled trades"
+  - name: caring_and_leisure_workers
+    title:
+      ja: "介護・余暇などのサービス職"
+      en: "Caring, leisure and other service"
+  - name: sales_workers
+    title:
+      ja: "販売・接客の職業"
+      en: "Sales and customer service"
+  - name: machine_operatives
+    title:
+      ja: "機械の操作・運転の職業"
+      en: "Process, plant and machine operatives"
+  - name: elementary_workers
+    title:
+      ja: "単純作業の職業"
+      en: "Elementary occupations"
   - name: source_url
     title:
       ja: "出典 URL"
