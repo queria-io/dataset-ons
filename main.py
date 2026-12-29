@@ -11,7 +11,7 @@ from pathlib import Path
 
 from dbt.cli.main import dbtRunner
 
-from pipelines import census, ons, small_areas
+from pipelines import census, ons, postcodes, small_areas
 
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 
@@ -27,6 +27,7 @@ def fetch():
     ons.fetch_all(Path("data"))
     small_areas.fetch_all(Path("data/small_areas"))
     census.fetch_all(Path("data/census"))
+    postcodes.fetch_all(Path("data/census"))
 
 
 def main():

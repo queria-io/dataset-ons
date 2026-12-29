@@ -65,6 +65,11 @@
   ],
   "sources": [
     {
+      "id": "postcode_census",
+      "title": "Office for National Statistics, Census 2021 P001 and P002, via Nomis",
+      "url": "https://www.nomisweb.co.uk/sources/census_2021_pc"
+    },
+    {
       "id": "ons",
       "title": "Office for National Statistics",
       "url": "https://www.ons.gov.uk/"

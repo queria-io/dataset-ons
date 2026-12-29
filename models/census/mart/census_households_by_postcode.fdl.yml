@@ -1,0 +1,23 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: census.households_by_postcode
+title:
+  ja: 郵便番号ごとの世帯数
+  en: Households by postcode
+description:
+  ja: 2021年3月21日の国勢調査（P002）。イングランドとウェールズの同年5月時点の郵便番号が対象です。1世帯以上ある郵便番号ごとの世帯数です。住宅の戸数とは異なります。個人を守るために配布元が値を調整しています。
+  en: Census P002, March 21, 2021. England and Wales, May 2021 postcodes. Households
+    by postcode for units with at least one household. Counts households, which may
+    share dwellings. Counts reflect disclosure control.
+primary_key:
+- postcode
+sources:
+- postcode_census
+columns:
+- name: postcode
+  title:
+    ja: 郵便番号
+    en: Postcode
+- name: households
+  title:
+    ja: 世帯数
+    en: Households

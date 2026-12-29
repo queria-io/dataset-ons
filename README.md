@@ -9,6 +9,7 @@
 | `time_series.datasets` | データセットの一覧 |
 | `population.residents_by_area_annual` | 地域ごとの人口（2022〜2025 年。男女別、年齢 3 区分） |
 | `population.residents_by_area_sex_age_annual` | 地域・性別・5 歳階級ごとの人口 |
+| `census.residents_by_postcode_and_sex`・`census.households_by_postcode` | 2021 Census P001 and P002, England and Wales, by May 2021 postcode |
 | `census.households_by_composition`・`_by_size` | 家族構成・人数ごとの世帯数 |
 | `census.households_by_tenure`・`_by_accommodation_type`・`_by_car_availability` | 持ち家と借家・住宅の種類・車の台数ごとの世帯数 |
 | `census.residents_by_general_health`・`_by_qualification`・`_by_economic_activity`・`_by_country_of_birth` | 健康状態・学歴・就業状態・生まれた国ごとの人口 |
