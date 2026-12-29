@@ -1,0 +1,32 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: census.residents_by_postcode_and_sex
+title:
+  ja: 郵便番号・性別ごとの常住人口
+  en: Residents by postcode and sex
+description:
+  ja: 2021年3月21日の国勢調査（P001）。イングランドとウェールズの同年5月時点の郵便番号が対象です。常住者がいる郵便番号を性別に分けた人口です。共同施設の居住者も含みます。個人を守るために配布元が値を調整しています。
+  en: Census P001, March 21, 2021. England and Wales, May 2021 postcodes. Usual residents
+    by postcode and sex, including communal establishments. Includes populated units.
+    Counts reflect disclosure control.
+primary_key:
+- postcode
+- sex_code
+sources:
+- postcode_census
+columns:
+- name: postcode
+  title:
+    ja: 郵便番号
+    en: Postcode
+- name: sex_code
+  title:
+    ja: 性別コード
+    en: Sex code
+- name: sex
+  title:
+    ja: 性別
+    en: Sex
+- name: residents
+  title:
+    ja: 常住人口
+    en: Usual residents
